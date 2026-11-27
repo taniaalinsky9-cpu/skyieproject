@@ -2,6 +2,7 @@ import streamlit as st
 import mysql.connector
 import menu
 from pathlib import Path
+from database import koneksi
 
 st.set_page_config(layout="wide")
 
@@ -43,13 +44,7 @@ if not st.session_state["login"]:
 
         if st.button("Masuk"):
 
-            db = mysql.connector.connect(
-                host="localhost",
-                port=3306,
-                user="root",
-                password="",
-                database="villa_sky"
-            )
+            db = koneksi()
 
             cursor = db.cursor()
 
@@ -92,13 +87,7 @@ if not st.session_state["login"]:
                 st.error("Nomor telepon hanya boleh berisi angka!")
 
             else:
-                db = mysql.connector.connect(
-                    host="localhost",
-                    port=3306,
-                    user="root",
-                    password="",
-                    database="villa_sky"
-                )
+                db = koneksi ()
                 cursor = db.cursor()
 
                 # Cek username sudah dipakai atau belum
