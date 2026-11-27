@@ -110,8 +110,10 @@ def tampilkan_menu():
         st.title("Daftar Villa")
         st.image(str(Path(__file__).parent / "foto" / "foto1.png"))
         db = koneksi()
-        df = pd.read_sql("SELECT * FROM menu", db)
-        st.dataframe (df)
+        df = pd.read_sql("SELECT * FROM menu ORDER BY `Kode Villa`", db)
+        tampil = df.copy()
+        tampil.index = range(1, len(tampil) + 1)
+        st.dataframe(tampil)
         st.write("Jumlah Villa:", len(df))
         db.close()
 
