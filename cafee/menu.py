@@ -123,8 +123,8 @@ def tampilkan_menu():
                         nama = c2.text_input("Nama Villa")
                         harga = c1.number_input("Harga", min_value=0, step=1000)
                         penyewa = c2.text_input("Nama Penyewa (boleh kosong)")
-                        masuk = c2.date_input("Tanggal Masuk", value=None)
-                        keluar = c1.date_input("Tanggal Keluar", value=None)
+                        masuk = c1.date_input("Tanggal Masuk", value=None)
+                        keluar = c2.date_input("Tanggal Keluar", value=None)
                         tamu = c1.number_input("Jumlah Tamu", min_value=0, step=1)
                         status = c2.selectbox("Status", ["Available", "Unavailable"])
 
