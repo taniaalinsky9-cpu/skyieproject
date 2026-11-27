@@ -1,6 +1,7 @@
 import streamlit as st
 import mysql.connector
 import menu
+from pathlib import Path
 
 st.set_page_config(layout="wide")
 
@@ -24,7 +25,7 @@ if "login" not in st.session_state:
 # =====================
 if not st.session_state["login"]:
 
-    st.image("foto/foto1.png")
+    st.image(str(Path(__file__).parent / "foto" / "foto1.png"))
 
     pilihan = st.radio(
         "Pilih Aktivitas",
