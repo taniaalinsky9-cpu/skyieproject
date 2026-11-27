@@ -1,6 +1,8 @@
 import streamlit as st
 import mysql.connector
 import pandas as pd
+from pathlib import Path
+from database import koneksi
 
 st.set_page_config(layout="wide")
 
@@ -65,10 +67,7 @@ def stat_card(icon, value, label, bg, circle):
     </div>"""
 
 def ambil_statistik():
-    db = mysql.connector.connect(
-        host="localhost", port=3306, user="root",
-        password="", database="villa_sky"
-    )
+    db = koneksi()
     cur = db.cursor()
     cur.execute("""
         SELECT COUNT(*),
@@ -91,7 +90,7 @@ def tampilkan_menu():
     st.markdown(CSS, unsafe_allow_html=True)
 
     if pilihan == "Home":
-        st.image("foto/foto1.png")
+        st.image(str(Path(__file__).parent / "foto" / "foto1.png"))
         st.success("Welcome Sky Villa Book, " + st.session_state["username"])
 
         total_villa, booking, tamu = ambil_statistik()
@@ -107,16 +106,10 @@ def tampilkan_menu():
             col.markdown(stat_card(*s), unsafe_allow_html=True)
 
     elif pilihan == "Manage Villas":
-        st.image("foto/foto1.png")
+        
         st.title("Daftar Villa")
-
-        db = mysql.connector.connect(
-            host="localhost",
-            port=3306,
-            user="root",
-            password="",
-            database="villa_sky"
-        )
+        st.image(str(Path(__file__).parent / "foto" / "foto1.png"))
+        db = koneksi()
         df = pd.read_sql("SELECT * FROM menu", db)
         st.dataframe (df)
         st.write("Jumlah Villa:", len(df))
@@ -142,10 +135,7 @@ def tampilkan_menu():
                             st.error("Nama villa wajib diisi.")
                         else:
                             harga_txt = f"{int(harga):,}".replace(",", ".")
-                            db2 = mysql.connector.connect(
-                                host="localhost", port=3306, user="root",
-                                password="", database="villa_sky"
-                            )
+                            db2 = koneksi()
                             cur = db2.cursor()
                             cur.execute(
                                 """INSERT INTO menu
@@ -190,10 +180,7 @@ def tampilkan_menu():
                     simpan_edit = st.form_submit_button("Simpan Perubahan")
 
                 if simpan_edit:
-                    db3 = mysql.connector.connect(
-                        host="localhost", port=3306, user="root",
-                        password="", database="villa_sky"
-                    )
+                    db3 = koneksi()
                     cur = db3.cursor()
                     cur.execute(
                         """UPDATE menu SET
