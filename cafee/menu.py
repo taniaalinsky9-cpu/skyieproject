@@ -134,20 +134,20 @@ def tampilkan_menu():
                         if not nama:
                             st.error("Nama villa wajib diisi.")
                         else:
-                            harga_txt = f"{int(harga):,}".replace(",", ".")
-                            db2 = koneksi()
-                            cur = db2.cursor()
-                            cur.execute(
-                                """INSERT INTO menu
-                                (`Nama Villa`, `Nama Penyewa`, `Jumlah Tamu`,
-                                `Tanggal Masuk`, `Tanggal Keluar`, `Harga`, `Status`)
-                                VALUES (%s, %s, %s, %s, %s, %s, %s)""",
-                                (nama, penyewa, tamu, masuk, keluar, harga_txt, status)
-                            )
-                            db2.commit()
-                            db2.close()
-                            st.success("Villa berhasil ditambahkan!")
-                            st.rerun()
+                            else:
+                                harga_txt = f"{int(harga):,}".replace(",", ".")
+                                db2 = koneksi()
+                                cur = db2.cursor()
+                                cur.execute("""INSERT INTO menu 
+                                    (`Kode Villa`, `Nama Villa`, `Nama Penyewa`, `Jumlah Tamu`, `Tanggal Masuk`, `Tanggal Keluar`, `Harga`, `Status`)
+                                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s)""",
+                                    (kode, nama, penyewa, tamu, masuk, keluar, harga_txt, status)
+                                )
+                                db2.commit()
+                                db2.close()
+                                st.success("Villa berhasil ditambahkan!")
+                                st.rerun()
+
 
         #menambahkan edit villa
         with st.expander("Edit Villa", expanded=False):
